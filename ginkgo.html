@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5dfad">
+<title>银杏落下的季节 | A Ginkgo Memory</title>
+<style>
+/* ===== 基础设置 ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Serif SC","Microsoft YaHei",serif;
+  background:#f8f1df;color:#554936;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+:root{
+ --gold:#d7a64b;
+ --brown:#66513a;
+ --cream:#f8f1df;
+ --pink:#e9b9ae;
+}
+#leaves{
+ position:fixed;inset:0;pointer-events:none;
+ z-index:10;overflow:hidden;
+}
+.leaf{
+ position:absolute;top:-40px;
+ color:#d6a13d;
+ animation:fall linear infinite;
+ opacity:.75;
+}
+@keyframes fall{
+ 0%{transform:translateY(-5vh) rotate(0deg)}
+ 100%{transform:translateY(110vh) rotate(720deg)}
+}
+/* ===== 导航栏 ===== */
+nav{
+ position:absolute;top:0;left:0;width:100%;
+ padding:25px 8%;display:flex;
+ justify-content:space-between;align-items:center;
+ z-index:20;color:white;
+}
+.logo{font-size:19px;letter-spacing:4px}
+.navlinks{display:flex;gap:28px;font-size:13px}
+.navlinks a{transition:.3s}
+.navlinks a:hover{color:#ffe0a0}
+/* ===== 首页 ===== */
+.hero{
+ min-height:100vh;position:relative;
+ display:flex;align-items:center;
+ justify-content:center;text-align:center;
+ color:white;overflow:hidden;
+ background:
+ linear-gradient(180deg,rgba(31,29,28,.18),rgba(44,34,25,.58)),
+ url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=2000&q=85")
+ center/cover;
+}
+.hero:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(0deg,#51402c55,transparent 65%);
+}
+.hero-content{position:relative;z-index:2;padding:25px}
+.eyebrow{letter-spacing:8px;font-size:12px;margin-bottom:30px}
+.hero h1{
+ font-size:clamp(42px,8vw,88px);
+ letter-spacing:12px;font-weight:400;
+ text-shadow:0 3px 20px #0005;
+}
+.subtitle{font-size:14px;letter-spacing:5px;margin-top:25px}
+.hero-line{
+ width:50px;height:1px;background:#fff;
+ margin:35px auto;
+}
+.hero-desc{font-size:14px;letter-spacing:3px;line-height:2.5}
+.scroll{
+ position:absolute;bottom:35px;left:50%;
+ transform:translateX(-50%);
+ font-size:10px;letter-spacing:4px;z-index:3;
+}
+.scroll:after{
+ content:"";display:block;width:1px;height:45px;
+ background:#fff;margin:15px auto 0;
+}
+/* ===== 通用章节 ===== */
+section{padding:110px 8%;position:relative}
+.section-title{text-align:center;margin-bottom:55px}
+.section-title small{
+ color:var(--gold);letter-spacing:5px;font-size:11px;
+}
+.section-title h2{
+ font-size:32px;font-weight:400;
+ letter-spacing:7px;margin-top:15px;
+}
+.section-title p{
+ font-size:12px;color:#9c8970;
+ margin-top:15px;letter-spacing:2px;
+}
+/* ===== 秋日介绍 ===== */
+.intro{
+ background:#f8f1df;
+ display:grid;grid-template-columns:1fr 1fr;
+ align-items:center;gap:65px;
+}
+.intro-image{
+ min-height:400px;
+ background:url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=85") center/cover;
+ border-radius:3px;position:relative;
+}
+.intro-image:after{
+ content:"AUTUMN";position:absolute;
+ bottom:-18px;right:-15px;
+ font-size:48px;color:#d5a64c;
+ letter-spacing:8px;opacity:.7;
+}
+.intro-text h3{font-size:27px;font-weight:400;line-height:1.8}
+.intro-text p{
+ font-size:14px;line-height:2.5;
+ color:#8d7b64;margin-top:25px;
+}
+.signature{
+ margin-top:30px;color:#c49b54;
+ font-size:13px;letter-spacing:3px;
+}
+/* ===== 银杏记忆 ===== */
+.gallery{background:#eee2c9}
+.gallery-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:18px;
+}
+.gallery-card{overflow:hidden;position:relative}
+.gallery-card img{
+ width:100%;height:300px;object-fit:cover;
+ transition:transform .7s;
+ display:block;
+}
+.gallery-card:hover img{transform:scale(1.08)}
+.gallery-card p{
+ text-align:center;padding:18px;
+ letter-spacing:3px;font-size:13px;
+ background:#f8f1df;
+}
+</style>
+</head>
+<body>
+<div id="leaves"></div>
+
+<nav>
+ <div class="logo">銀杏 · 物語</div>
+ <div class="navlinks">
+  <a href="#home">首页</a>
+  <a href="#story">秋日物语</a>
+  <a href="#gallery">银杏记忆</a>
+  <a href="#music">音乐</a>
+ </div>
+</nav>
+
+<header class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">AUTUMN · 2026</div>
+  <h1>银杏落下的季节</h1>
+  <div class="subtitle">GINKGO · MEMORIES</div>
+  <div class="hero-line"></div>
+  <div class="hero-desc">
+   当秋风再次吹过校园<br>
+   那些藏在落叶里的故事，也悄悄苏醒。
+  </div>
+ </div>
+ <div class="scroll">SCROLL DOWN</div>
+</header>
+
+<section class="intro" id="story">
+ <div class="intro-image"></div>
+ <div class="intro-text">
+  <div class="section-title" style="text-align:left;margin-bottom:25px">
+   <small>CHAPTER 01</small>
+   <h2>秋日物语</h2>
+  </div>
+  <h3>「 秋天，是写给世界的一封情书。」</h3>
+  <p>
+   阳光穿过金黄色的树叶，<br>
+   风轻轻吹过熟悉的街道。<br>
+   少年与少女走在铺满银杏的路上，<br>
+   仿佛时间也在这一刻慢了下来。<br><br>
+   如果记忆有颜色，<br>
+   那一定是秋天的金黄色。
+  </p>
+  <div class="signature">—— 写给每一个温柔的秋日</div>
+ </div>
+</section>
+
+<section class="gallery" id="gallery">
+ <div class="section-title">
+  <small>CHAPTER 02</small>
+  <h2>银杏记忆</h2>
+  <p>在这个秋天，收藏一些温柔的瞬间</p>
+ </div>
+ <div class="gallery-grid">
+  <div class="gallery-card">
+   <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=700&q=80" alt="秋日校园">
+   <p>01 · 秋日校园</p>
+  </div>
+  <div class="gallery-card">
+   <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=700&q=80" alt="秋日风景">
+   <p>02 · 远方的风景</p>
+  </div>
+  <div class="gallery-card">
+   <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=700&q=80" alt="秋日阳光">
+   <p>03 · 黄昏与阳光</p>
+  </div>
+ </div>
+</section>
