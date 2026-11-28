@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>银杏 · いちょう | 一片叶子的秋天</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍂</text></svg>">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --gold:#e8b53a;
+  --gold-lt:#f7d774;
+  --gold-dp:#c9962a;
+  --gold-deeper:#a87a1e;
+  --ink:#4a3a1f;
+  --ink-soft:#86755a;
+  --cream:#fffdf7;
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.3,1);
+}
+
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  line-height:1.8;
+  min-height:100vh;
+  overflow-x:hidden;
+  background:
+    radial-gradient(ellipse 80% 50% at 15% 0%, #fffbea 0%, transparent 60%),
+    radial-gradient(ellipse 70% 45% at 85% 8%, #fdf1cf 0%, transparent 55%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, #fbf3dd 0%, transparent 70%),
+    linear-gradient(180deg,#fffdf7 0%,#fdf7e6 45%,#faf0d6 100%);
+  background-attachment:fixed;
+}
+
+/* ============ 落叶画布 ============ */
+#leaves{
+  position:fixed;
+  inset:0;
+  z-index:60;
+  pointer-events:none;
+}
+
+/* ============ 全局 SVG 定义 ============ */
+.svg-defs{
+  position:absolute;
+  width:0;height:0;
+  overflow:hidden;
+}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;
+  min-height:100svh;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:2rem 1.5rem;
+  overflow:hidden;
+}
+
+.hero-bg-leaf{
+  position:absolute;
+  width:min(92vw,760px);
+  height:auto;
+  opacity:.07;
+  pointer-events:none;
+  transform-origin:center;
+  animation:slowSpin 110s linear infinite;
+  filter:blur(.4px);
+}
+@keyframes slowSpin{to{transform:rotate(360deg)}}
+
+.hero-inner{position:relative;z-index:2}
+
+.kicker{
+  font-size:clamp(.7rem,2vw,.9rem);
+  letter-spacing:.55em;
+  text-transform:uppercase;
+  color:var(--gold-dp);
+  margin-bottom:1.6rem;
+  padding-left:.55em;
+  opacity:.85;
+}
+
+.title{
+  font-family:var(--serif);
+  font-size:clamp(4rem,16vw,10rem);
+  font-weight:900;
+  line-height:.95;
+  letter-spacing:.06em;
+  padding-bottom:.08em;
+  background:linear-gradient(170deg,#ffeaa9 0%,#f4c657 28%,#dc9d28 62%,#b3781a 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  color:transparent;
+  filter:drop-shadow(0 10px 26px rgba(217,154,38,.28));
+}
+
+.title .mark{
+  font-size:.42em;
+  vertical-align:.16em;
+  margin-left:.06em;
+  -webkit-text-fill-color:#e8b53a;
+}
+
+.subtitle{
+  margin-top:1.8rem;
+  font-size:clamp(.92rem,2.5vw,1.1rem);
+  letter-spacing:.22em;
+  color:var(--ink-soft);
+  line-height:2.2;
+}
+
+.scroll-hint{
+  margin-top:3.5rem;
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  gap:.7rem;
+  font-size:.72rem;
+  letter-spacing:.4em;
+  color:var(--gold-dp);
+  opacity:.85;
+  padding-left:.4em;
+}
+.scroll-hint .line{
+  width:1px;height:48px;
+  background:linear-gradient(180deg,var(--gold),transparent);
+  transform-origin:top;
+  animation:hintDrop 2.2s ease-in-out infinite;
+}
+@keyframes hintDrop{
+  0%,100%{transform:scaleY(.35);opacity:.35}
+  50%{transform:scaleY(1);opacity:1}
+}
+
+.hero-inner > *{animation:riseIn 1s var(--ease) backwards}
+.kicker{animation-delay:.1s}
+.title{animation-delay:.22s}
+.subtitle{animation-delay:.4s}
+.scroll-hint{animation-delay:.6s}
+
+@keyframes riseIn{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:none}
+}
+
+/* ============ 通用区块 ============ */
+.section{
+  position:relative;
+  max-width:1120px;
+  margin:0 auto;
+  padding:clamp(4rem,9vw,7rem) 1.5rem;
+}
+
+.section-kicker{
+  text-align:center;
+  font-size:.7rem;
+  letter-spacing:.55em;
+  text-transform:uppercase;
+  color:var(--gold-dp);
+  opacity:.8;
+  padding-left:.55em;
+  margin-bottom:.9rem;
+}
+
+.section-title{
+  font-family:var(--serif);
+  font-size:clamp(1.7rem,4.6vw,2.5rem);
+  font-weight:700;
+  letter-spacing:.16em;
+  text-align:center;
+  color:var(--ink);
+  padding-left:.16em;
+}
+.section-title::after{
+  content:"";
+  display:block;
+  width:70px;height:2px;
+  margin:1.3rem auto 0;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  border-radius:2px;
+}
+/* ============ 关于卡片 ============ */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(255px,1fr));
+  gap:1.4rem;
+  margin-top:3.2rem;
+}
+
+.card{
+  position:relative;
+  padding:2.1rem 1.85rem 2rem;
+  border-radius:22px;
+  background:rgba(255,255,255,.62);
+  border:1px solid rgba(232,181,58,.28);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  overflow:hidden;
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .45s;
+}
+.card::after{
+  content:"";
+  position:absolute;
+  right:-46px;bottom:-46px;
+  width:120px;height:120px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(247,215,116,.55),transparent 70%);
+  opacity:0;
+  transition:opacity .5s;
+}
+.card:hover{
+  transform:translateY(-9px);
+  border-color:rgba(232,181,58,.75);
+  box-shadow:0 22px 44px -20px rgba(201,150,42,.55);
+}
+.card:hover::after{opacity:1}
+
+.card-icon{
+  display:block;
+  width:46px;height:32px;
+  margin-bottom:1.15rem;
+  filter:drop-shadow(0 4px 8px rgba(201,150,42,.35));
+  transition:transform .5s var(--ease);
+}
+.card:hover .card-icon{transform:rotate(-10deg) scale(1.14)}
+
+.card h3{
+  font-family:var(--serif);
+  font-size:1.12rem;
+  letter-spacing:.12em;
+  margin-bottom:.75rem;
+  color:var(--ink);
+}
+.card p{
+  font-size:.9rem;
+  line-height:2;
+  color:var(--ink-soft);
+  letter-spacing:.04em;
+}
+
+/* ============ 图鉴 ============ */
+.leaf-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(195px,1fr));
+  gap:1.2rem;
+  margin-top:3.2rem;
+}
+
+.leaf-card{
+  position:relative;
+  padding:2.6rem 1.2rem 1.9rem;
+  border-radius:26px;
+  text-align:center;
+  background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,248,227,.55));
+  border:1px solid rgba(232,181,58,.24);
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .5s;
+}
+.leaf-card:hover{
+  transform:translateY(-11px) rotate(-1.6deg);
+  border-color:rgba(232,181,58,.6);
+  box-shadow:0 26px 50px -22px rgba(201,150,42,.6);
+}
+
+.leaf-card svg{
+  width:104px;
+  height:72px;
+  display:block;
+  margin:0 auto 1.35rem;
+  filter:drop-shadow(0 9px 16px rgba(201,150,42,.32));
+  transition:transform .55s var(--ease);
+}
+.leaf-card:hover svg{transform:rotate(-9deg) scale(1.1)}
+
+.leaf-card h4{
+  font-family:var(--serif);
+  font-size:1.02rem;
+  letter-spacing:.14em;
+  margin-bottom:.55rem;
+}
+.leaf-card p{
+  font-size:.8rem;
+  line-height:1.9;
+  color:var(--ink-soft);
+  letter-spacing:.03em;
+}
+
+/* ============ 小知识 ============ */
+.facts{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(165px,1fr));
+  gap:1.1rem;
+  margin-top:3.2rem;
+}
+
+.fact{
+  padding:2rem 1rem 1.8rem;
+  border-radius:20px;
+  text-align:center;
+  background:rgba(255,255,255,.48);
+  border:1px solid rgba(232,181,58,.2);
+  transition:transform .45s var(--ease),background .45s,border-color .45s;
+}
+.fact:hover{
+  transform:translateY(-6px);
+  background:rgba(255,255,255,.78);
+  border-color:rgba(232,181,58,.55);
+}
+
+.fact-num{
+  font-family:var(--serif);
+  font-size:clamp(1.9rem,5.5vw,2.7rem);
+  font-weight:700;
+  line-height:1.1;
+  color:var(--gold-dp);
+  letter-spacing:.02em;
+}
+.fact-num small{
+  font-size:.42em;
+  margin-left:.12em;
+  letter-spacing:.08em;
+  color:var(--gold);
+}
+.fact-label{
+  margin-top:.8rem;
+  font-size:.8rem;
+  letter-spacing:.14em;
+  color:var(--ink-soft);
+}
+
+/* ============ 页脚 ============ */
+.footer{
+  margin-top:4rem;
+  padding:4.5rem 1.5rem 3.5rem;
+  text-align:center;
+  border-top:1px solid rgba(232,181,58,.25);
+  background:linear-gradient(180deg,transparent,rgba(255,250,235,.7));
+}
+
+.footer-leaf{
+  width:38px;height:26px;
+  margin:0 auto 1.6rem;
+  opacity:.75;
+  animation:floaty 5s ease-in-out infinite;
+}
+@keyframes floaty{
+  0%,100%{transform:translateY(0) rotate(-4deg)}
+  50%{transform:translateY(-9px) rotate(4deg)}
+}
+
+.footer-poem{
+  font-family:var(--serif);
+  font-size:clamp(.95rem,2.6vw,1.1rem);
+  letter-spacing:.22em;
+  color:var(--ink-soft);
+  line-height:2.4;
+}
+
+.footer-meta{
+  margin-top:2.2rem;
+  font-size:.72rem;
+  letter-spacing:.3em;
+  color:rgba(134,117,90,.7);
+  padding-left:.3em;
+}
+
+/* ============ 滚动显现 ============ */
+.reveal{
+  opacity:0;
+  transform:translateY(34px);
+  transition:opacity .85s var(--ease),transform .85s var(--ease);
+}
+.reveal.visible{
+  opacity:1;
+  transform:none;
+}
+
+/* ============ 响应式 ============ */
+@media (max-width:520px){
+  .card{padding:1.7rem 1.4rem}
+  .leaf-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+  .leaf-card{padding:2rem .9rem 1.5rem}
+  .leaf-card svg{width:80px;height:56px}
+}
+
+/* ============ 减少动效 ============ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<!-- ===== SVG 图形定义 ===== -->
+<svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 银杏叶轮廓 -->
+    <path id="ginkgoShape"
+      d="M0,0 C-15,-25 -60,-45 -85,-85 C-65,-105 -25,-100 0,-70
+         C25,-100 65,-105 85,-85 C60,-45 15,-25 0,0 Z"/>
+
+    <linearGradient id="gradGold" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%"   stop-color="#b8791b"/>
+      <stop offset="55%"  stop-color="#e8b53a"/>
+      <stop offset="100%" stop-color="#f9dd8a"/>
+    </linearGradient>
+
+    <linearGradient id="gradAmber" x1="0" y1="1" x2="0.2" y2="0">
+      <stop offset="0%"   stop-color="#c26a1e"/>
+      <stop offset="55%"  stop-color="#e79c2c"/>
+      <stop offset="100%" stop-color="#f8cd74"/>
+    </linearGradient>
+
+    <linearGradient id="gradLemon" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%"   stop-color="#b8952a"/>
+      <stop offset="55%"  stop-color="#e6c85a"/>
+      <stop offset="100%" stop-color="#fbf0b0"/>
+    </linearGradient>
+
+    <linearGradient id="gradPale" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%"   stop-color="#d9a83a"/>
+      <stop offset="55%"  stop-color="#f2cd72"/>
+      <stop offset="100%" stop-color="#fdf3d0"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- ===== 飘落画布 ===== -->
+<canvas id="leaves" aria-hidden="true"></canvas>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <svg class="hero-bg-leaf" viewBox="-95 -115 190 130" aria-hidden="true">
+    <use href="#ginkgoShape" fill="url(#gradGold)"/>
+  </svg>
+
+  <div class="hero-inner">
+    <p class="kicker">いちょう · Ginkgo biloba</p>
+    <h1 class="title">银杏<span class="mark">。</span></h1>
+    <p class="subtitle">
+      秋风起时，满地金黄<br>
+      那是最温柔的告别
+    </p>
+    <div class="scroll-hint">
+      <span class="line"></span>
+      向下飘落
+    </div>
+  </div>
+</header>
+
+<!-- ===== 关于银杏 ===== -->
+<section class="section" id="about">
+  <p class="section-kicker">About</p>
+  <h2 class="section-title">关于银杏</h2>
+
+  <div class="cards">
+    <article class="card reveal" data-delay="0">
+      <svg class="card-icon" viewBox="-95 -115 190 130" aria-hidden="true">
+        <use href="#ginkgoShape" fill="url(#gradGold)"/>
+      </svg>
+      <h3>活化石</h3>
+      <p>它已经在地球上站了约 2.7 亿年。恐龙走过它身边，冰川没能带走它，于是它留了下来，成了时间里的一枚书签。</p>
+    </article>
+
+    <article class="card reveal" data-delay="110">
+      <svg class="card-icon" viewBox="-95 -115 190 130" aria-hidden="true">
+        <use href="#ginkgoShape" fill="url(#gradAmber)"/>
+      </svg>
+      <h3>独苗一棵</h3>
+      <p>银杏门、银杏纲、银杏目、银杏科、银杏属——这些分类里，全都只有它一个。它独自撑起了一整棵树形图。</p>
+    </article>
+
+    <article class="card reveal" data-delay="220">
+      <svg class="card-icon" viewBox="-95 -115 190 130" aria-hidden="true">
+        <use href="#ginkgoShape" fill="url(#gradLemon)"/>
+      </svg>
+      <h3>秋天的信使</h3>
+      <p>入秋后叶绿素悄悄退场，藏了一整年的黄色素终于露面。所以那片金，其实早就藏在叶子里了。</p>
+    </article>
+  </div>
+</section>
+<!-- ===== 叶图鉴 ===== -->
+<section class="section" id="gallery">
+  <p class="section-kicker">Gallery</p>
+  <h2 class="section-title">银杏叶图鉴</h2>
+
+  <div class="leaf-grid">
+    <div class="leaf-card reveal" data-delay="0">
+      <svg viewBox="-95 -115 190 130" aria-hidden="true">
+        <use href="#ginkgoShape" fill="url(#gradGold)"/>
+      </svg>
+      <h4>扇形</h4>
+      <p>像一把被风打开的小折扇</p>
+    </div>
+
+    <div class="leaf-card reveal" data-delay="90">
+      <svg viewBox="-95 -115 190 130" aria-hidden="true">
+        <use href="#ginkgoShape" fill="url(#gradAmber)"/>
+      </svg>
+      <h4>双裂</h4>
+      <p>叶缘中央的缺口，是它的签名</p>
+    </div>
+
+    <div class="leaf-card reveal" data-delay="180">
+      <svg viewBox="-95 -115 190 130" aria-hidden="true">
+        <use href="#ginkgoShape" fill="url(#gradLemon)"/>
+      </svg>
+      <h4>二叉脉</h4>
+      <p>叶脉一分为二，从不交错</p>
+    </div>
+
+    <div class="leaf-card reveal" data-delay="270">
+      <svg viewBox="-95 -115 190 130" aria-hidden="true">
+        <use href="#ginkgoShape" fill="url(#gradPale)"/>
+      </svg>
+      <h4>秋色</h4>
+      <p>由绿转金，只差一阵风</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 小知识 ===== -->
+<section class="section" id="facts">
+  <p class="section-kicker">Trivia</p>
+  <h2 class="section-title">小小知识</h2>
+
+  <div class="facts">
+    <div class="fact reveal" data-delay="0">
+      <div class="fact-num">2.7<small>亿年</small></div>
+      <div class="fact-label">物种历史</div>
+    </div>
+    <div class="fact reveal" data-delay="90">
+      <div class="fact-num">1<small>科 1 属 1 种</small></div>
+      <div class="fact-label">分类学上的孤独</div>
+    </div>
+    <div class="fact reveal" data-delay="180">
+      <div class="fact-num">30<small>天</small></div>
+      <div class="fact-label">最佳金黄观赏期</div>
+    </div>
+    <div class="fact reveal" data-delay="270">
+      <div class="fact-num">1000<small>岁+</small></div>
+      <div class="fact-label">古树常见树龄</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 页脚 ===== -->
+<footer class="footer">
+  <svg class="footer-leaf" viewBox="-95 -115 190 130" aria-hidden="true">
+    <use href="#ginkgoShape" fill="url(#gradGold)"/>
+  </svg>
+  <p class="footer-poem">
+    愿你的秋天<br>
+    也有一片金色的银杏叶，轻轻落在肩头
+  </p>
+  <p class="footer-meta">いちょう · GINKGO · 2026</p>
+</footer>
+<script>
+/* =========================================================
+   一、飘落的银杏叶
+   ========================================================= */
+(function () {
+  const canvas = document.getElementById('leaves');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const PALETTE = ['#f2c14e', '#e8b53a', '#f7d774', '#dda52e', '#ffd98e', '#cf9a2b', '#efc257'];
+
+  let W = 0, H = 0, dpr = 1;
+  let leaves = [];
+
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  /* ---- 尺寸 ---- */
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.floor(W * dpr);
+    canvas.height = Math.floor(H * dpr);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    build();
+  }
+
+  /* ---- 生成叶子 ---- */
+  function makeLeaf(initial) {
+    const scale = rand(0.12, 0.30);
+    return {
+      x: rand(-60, W + 60),
+      y: initial ? rand(-H, H) : rand(-180, -40),
+      scale,
+      vy: rand(0.35, 1.0) * (0.6 + scale * 2.2),
+      vx: rand(-0.22, 0.22),
+      rot: rand(0, Math.PI * 2),
+      vr: rand(-0.013, 0.013),
+      swayPhase: rand(0, Math.PI * 2),
+      swayAmp: rand(0.35, 1.15),
+      swaySpeed: rand(0.006, 0.019),
+      alpha: rand(0.26, 0.60),
+      color: PALETTE[(Math.random() * PALETTE.length) | 0],
+      flip: Math.random() < 0.5 ? 1 : -1
+    };
+  }
+
+  function build() {
+    const count = Math.round(Math.min(46, Math.max(14, W / 26)));
+    leaves = [];
+    for (let i = 0; i < count; i++) leaves.push(makeLeaf(true));
+  }
+
+  /* ---- 路径 ---- */
+  function leafPath(s) {
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(-15 * s, -25 * s, -60 * s, -45 * s, -85 * s, -85 * s);
+    ctx.bezierCurveTo(-65 * s, -105 * s, -25 * s, -100 * s, 0, -70 * s);
+    ctx.bezierCurveTo(25 * s, -100 * s, 65 * s, -105 * s, 85 * s, -85 * s);
+    ctx.bezierCurveTo(60 * s, -45 * s, 15 * s, -25 * s, 0, 0);
+    ctx.closePath();
+  }
+
+  const VEINS = [[-58, -74], [-30, -86], [0, -66], [30, -86], [58, -74]];
+
+  /* ---- 更新 ---- */
+  function update(l) {
+    l.swayPhase += l.swaySpeed;
+    l.x += l.vx + Math.sin(l.swayPhase) * l.swayAmp * 0.55;
+    l.y += l.vy;
+    l.rot += l.vr;
+
+    if (l.y > H + 140) Object.assign(l, makeLeaf(false));
+    if (l.x < -180) l.x = W + 140;
+    if (l.x > W + 180) l.x = -140;
+  }
+
+  /* ---- 绘制 ---- */
+  function draw(l) {
+    const s = l.scale;
+    ctx.save();
+    ctx.translate(l.x, l.y);
+    ctx.rotate(l.rot);
+    ctx.scale(l.flip, 1);
+    ctx.globalAlpha = l.alpha;
+
+    ctx.fillStyle = l.color;
+    leafPath(s);
+    ctx.fill();
+
+    // 叶脉（只在较大的叶子上绘制，保持轻盈）
+    if (s > 0.19) {
+      ctx.strokeStyle = 'rgba(150,105,25,0.30)';
+      ctx.lineWidth = Math.max(0.35, s * 1.4);
+      ctx.beginPath();
+      for (let i = 0; i < VEINS.length; i++) {
+        ctx.moveTo(0, -2 * s);
+        ctx.lineTo(VEINS[i][0] * s * 0.86, VEINS[i][1] * s * 0.9);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  /* ---- 主循环 ---- */
+  let rafId = null;
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    for (let i = 0; i < leaves.length; i++) {
+      update(leaves[i]);
+      draw(leaves[i]);
+    }
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function staticRender() {
+    ctx.clearRect(0, 0, W, H);
+    leaves.forEach(draw);
+  }
+
+  /* ---- 启动 ---- */
+  resize();
+
+  if (reduceMotion) {
+    staticRender();
+  } else {
+    loop();
+  }
+
+  let resizeTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      resize();
+      if (reduceMotion) staticRender();
+    }, 180);
+  });
+
+  // 页面隐藏时暂停，省电
+  document.addEventListener('visibilitychange', function () {
+    if (reduceMotion) return;
+    if (document.hidden) {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    } else if (!rafId) {
+      loop();
+    }
+  });
+})();
+/* =========================================================
+   二、滚动显现
+   ========================================================= */
+(function () {
+  const items = document.querySelectorAll('.reveal');
+  if (!items.length) return;
+
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('visible'); });
+    return;
+  }
+
+  const io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+
+  items.forEach(function (el) {
+    const d = parseInt(el.dataset.delay || '0', 10);
+    el.style.transitionDelay = d + 'ms';
+    io.observe(el);
+  });
+})();
+
+/* =========================================================
+   三、鼠标视差（轻微）
+   ========================================================= */
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia('(pointer: coarse)').matches) return;
+
+  const bgLeaf = document.querySelector('.hero-bg-leaf');
+  if (!bgLeaf) return;
+
+  let tx = 0, ty = 0, cx = 0, cy = 0, ticking = false;
+
+  window.addEventListener('mousemove', function (e) {
+    tx = (e.clientX / window.innerWidth - 0.5) * 26;
+    ty = (e.clientY / window.innerHeight - 0.5) * 26;
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(tick);
+    }
+  });
+
+  function tick() {
+    cx += (tx - cx) * 0.06;
+    cy += (ty - cy) * 0.06;
+    bgLeaf.style.setProperty('--px', cx + 'px');
+    bgLeaf.style.setProperty('--py', cy + 'px');
+    bgLeaf.style.translate = cx + 'px ' + cy + 'px';
+
+    if (Math.abs(tx - cx) > 0.1 || Math.abs(ty - cy) > 0.1) {
+      requestAnimationFrame(tick);
+    } else {
+      ticking = false;
+    }
+  }
+})();
+</script>
+</body>
+</html>
