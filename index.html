@@ -348,3 +348,145 @@ footer span{color:#d6ae6d}
  <div>© 2026 AUTUMN STORY · MADE WITH LOVE</div>
 </footer>
 
+<script>
+// ===== 银杏叶飘落动画 =====
+const leafBox = document.getElementById("leaves");
+
+for(let i=0;i<24;i++){
+ const leaf=document.createElement("div");
+ leaf.className="leaf";
+ leaf.textContent=["🍂","🍁","✦"][i%3];
+ leaf.style.left=Math.random()*100+"%";
+ leaf.style.fontSize=(12+Math.random()*15)+"px";
+ leaf.style.animationDuration=(7+Math.random()*12)+"s";
+ leaf.style.animationDelay=(-Math.random()*15)+"s";
+ leafBox.appendChild(leaf);
+}
+
+// ===== 原创秋日背景音乐 =====
+let audioCtx=null;
+let master=null;
+let playing=false;
+let timer=null;
+let noteIndex=0;
+
+const playBtn=document.getElementById("playBtn");
+const disc=document.getElementById("disc");
+const volume=document.getElementById("volume");
+const musicTip=document.getElementById("musicTip");
+
+// 原创旋律：温柔的日系秋日氛围
+const melody=[
+ 523.25,659.25,783.99,659.25,
+ 587.33,659.25,523.25,440,
+ 493.88,587.33,659.25,587.33,
+ 523.25,440,392,440,
+ 523.25,659.25,783.99,880,
+ 783.99,659.25,587.33,523.25,
+ 440,493.88,523.25,659.25,
+ 587.33,523.25,440,392
+];
+
+function playNote(freq){
+ if(!audioCtx || !master)return;
+
+ const osc=audioCtx.createOscillator();
+ const gain=audioCtx.createGain();
+ const now=audioCtx.currentTime;
+
+ osc.type="sine";
+ osc.frequency.setValueAtTime(freq,now);
+
+ gain.gain.setValueAtTime(0,now);
+ gain.gain.linearRampToValueAtTime(0.18,now+0.08);
+ gain.gain.exponentialRampToValueAtTime(0.001,now+1.4);
+
+ osc.connect(gain);
+ gain.connect(master);
+
+ osc.start(now);
+ osc.stop(now+1.5);
+}
+
+function startMusic(){
+ if(!audioCtx){
+  const AudioContextClass=
+   window.AudioContext||window.webkitAudioContext;
+
+  if(!AudioContextClass){
+   musicTip.textContent="当前浏览器不支持音乐播放";
+   return;
+  }
+
+  audioCtx=new AudioContextClass();
+  master=audioCtx.createGain();
+  master.gain.value=Number(volume.value);
+  master.connect(audioCtx.destination);
+ }
+
+ audioCtx.resume();
+
+ if(playing)return;
+ playing=true;
+
+ playBtn.textContent="Ⅱ";
+ disc.classList.add("playing");
+ musicTip.textContent="正在播放 · Autumn Memories";
+
+ playNote(melody[noteIndex]);
+ noteIndex=(noteIndex+1)%melody.length;
+
+ timer=setInterval(()=>{
+  if(!playing)return;
+  playNote(melody[noteIndex]);
+  noteIndex=(noteIndex+1)%melody.length;
+ },420);
+}
+
+function stopMusic(){
+ playing=false;
+ clearInterval(timer);
+ playBtn.textContent="▶";
+ disc.classList.remove("playing");
+ musicTip.innerHTML="音乐已暂停<br>点击播放，继续秋日旅程";
+}
+
+playBtn.addEventListener("click",()=>{
+ if(playing)stopMusic();
+ else startMusic();
+});
+
+volume.addEventListener("input",()=>{
+ if(master){
+  master.gain.setTargetAtTime(
+   Number(volume.value),
+   audioCtx.currentTime,
+   0.05
+  );
+ }
+});
+
+// ===== 页面淡入效果 =====
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.style.opacity="1";
+   entry.target.style.transform="translateY(0)";
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:0.12});
+
+document.querySelectorAll(
+ ".intro-text,.intro-image,.gallery-card,.message,.music-box"
+).forEach(el=>{
+ el.style.opacity="0";
+ el.style.transform="translateY(25px)";
+ el.style.transition="opacity 1s,transform 1s";
+ observer.observe(el);
+});
+</script>
+</body>
+</html>
+
+
