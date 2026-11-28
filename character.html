@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>秋日恋语 | Anime Gallery</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:#f7efdf;color:#5d4a35;
+ font-family:"Microsoft YaHei",sans-serif;
+}
+a{text-decoration:none;color:inherit}
+header{
+ height:360px;display:flex;
+ flex-direction:column;justify-content:center;
+ align-items:center;text-align:center;
+ color:white;
+ background:linear-gradient(#332a2555,#332a2580),
+ url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=85") center/cover;
+}
+header small{letter-spacing:6px;color:#f5d69b}
+header h1{font-size:42px;font-weight:400;letter-spacing:10px;margin:25px 0}
+header p{letter-spacing:3px;font-size:13px}
+.back{
+ position:absolute;top:25px;left:25px;
+ padding:12px 22px;border:1px solid #ffffff99;
+ color:white;border-radius:30px;font-size:13px;
+ transition:.3s;
+}
+.back:hover{background:#ffffff30}
+.intro{text-align:center;padding:65px 15px 35px}
+.intro h2{font-size:28px;font-weight:400;letter-spacing:6px}
+.intro p{font-size:13px;color:#a38d6b;margin-top:18px;line-height:2}
+.characters{
+ max-width:1150px;margin:25px auto 90px;
+ padding:0 25px;
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:28px;
+}
+.card{
+ background:#fffaf0;border-radius:5px;
+ overflow:hidden;box-shadow:0 8px 30px #79603a15;
+ transition:.4s;cursor:pointer;
+}
+.card:hover{transform:translateY(-10px);box-shadow:0 15px 35px #79603a30}
+.cover{height:360px;position:relative;overflow:hidden;background:#e8d6b6}
+.cover img{
+ width:100%;height:100%;object-fit:cover;
+ transition:.6s;
+}
+.card:hover .cover img{transform:scale(1.06)}
+.tag{
+ position:absolute;top:15px;left:15px;
+ padding:7px 13px;background:#fff9e5dd;
+ font-size:11px;letter-spacing:2px;
+}
+.info{padding:24px}
+.info small{color:#c59c56;letter-spacing:3px}
+.info h3{font-size:22px;font-weight:400;margin:12px 0}
+.info p{font-size:12px;color:#94836d;line-height:2}
+.more{
+ display:inline-block;margin-top:18px;
+ padding:10px 22px;border:1px solid #d7b779;
+ color:#a47e42;font-size:12px;
+ transition:.3s;
+}
+.more:hover{background:#d7b779;color:white}
+.modal{
+ position:fixed;inset:0;background:#241e1bd9;
+ display:none;align-items:center;justify-content:center;
+ z-index:20;padding:20px;
+}
+.modal.show{display:flex}
+.modal-box{
+ max-width:500px;width:100%;
+ background:#faf1df;padding:35px;
+ position:relative;border-radius:5px;
+ animation:appear .3s;
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.modal-box h2{font-weight:400;font-size:26px;color:#a57d40}
+.modal-box h4{font-weight:400;margin-top:12px;color:#947b59}
+.modal-box p{font-size:14px;line-height:2.2;margin-top:22px;color:#77634c}
+.close{
+ position:absolute;right:20px;top:15px;
+ border:0;background:none;font-size:25px;color:#96794d;
+}
+footer{
+ background:#40382e;color:#d9c7a5;
+ text-align:center;padding:35px;
+ font-size:11px;letter-spacing:3px;line-height:2.5;
+}
+@media(max-width:750px){
+ header h1{font-size:30px;letter-spacing:5px}
+ .characters{grid-template-columns:1fr;max-width:430px}
+ .cover{height:400px}
+}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← 返回首页</a>
+
+<header>
+ <small>AUTUMN · LOVE · ANIME</small>
+ <h1>秋日恋语</h1>
+ <p>那些关于青春、相遇与心动的故事</p>
+</header>
+
+<div class="intro">
+ <h2>角色图鉴</h2>
+ <p>CHARACTER COLLECTION</p>
+ <p>在金黄色的秋天，遇见那些令人心动的角色。</p>
+</div>
+
+<main class="characters">
+
+<!-- 月色真美 -->
+<div class="card" onclick="showDetail(0)">
+ <div class="cover">
+  <img src="images/akane.jpg" alt="水野茜"
+   onerror="this.style.display='none'">
+  <span class="tag">PURE LOVE</span>
+ </div>
+ <div class="info">
+  <small>TSUKI GA KIREI</small>
+  <h3>水野茜</h3>
+  <p>所属作品：《月色真美》</p>
+  <p>一个温柔又有些害羞的少女，在青春中慢慢学会表达自己的心意。</p>
+  <span class="more">查看角色档案 →</span>
+ </div>
+</div>
+
+<div class="card" onclick="showDetail(1)">
+ <div class="cover">
+  <img src="images/kotaro.jpg" alt="安昙小太郎"
+   onerror="this.style.display='none'">
+  <span class="tag">PURE LOVE</span>
+ </div>
+ <div class="info">
+  <small>TSUKI GA KIREI</small>
+  <h3>安昙小太郎</h3>
+  <p>所属作品：《月色真美》</p>
+  <p>喜欢文学与写作的少年，用自己的方式守护着那份青涩的感情。</p>
+  <span class="more">查看角色档案 →</span>
+ </div>
+</div>
+
+<!-- 堀与宫村 -->
+<div class="card" onclick="showDetail(2)">
+ <div class="cover">
+  <img src="images/hori.jpg" alt="堀京子"
+   onerror="this.style.display='none'">
+  <span class="tag">SWEET LOVE</span>
+ </div>
+ <div class="info">
+  <small>HORIMIYA</small>
+  <h3>堀京子</h3>
+  <p>所属作品：《堀与宫村》</p>
+  <p>在学校里开朗优秀，在家里又有着温柔的一面。</p>
+  <span class="more">查看角色档案 →</span>
+ </div>
+</div>
+
+<div class="card" onclick="showDetail(3)">
+ <div class="cover">
+  <img src="images/miyamura.jpg" alt="宫村伊澄"
+   onerror="this.style.display='none'">
+  <span class="tag">SWEET LOVE</span>
+ </div>
+ <div class="info">
+  <small>HORIMIYA</small>
+  <h3>宫村伊澄</h3>
+  <p>所属作品：《堀与宫村》</p>
+  <p>外表安静内敛，却有着温柔细腻的内心。</p>
+  <span class="more">查看角色档案 →</span>
+ </div>
+</div>
+
+<!-- 四月是你的谎言 -->
+<div class="card" onclick="showDetail(4)">
+ <div class="cover">
+  <img src="images/kaori.jpg" alt="宫园薰"
+   onerror="this.style.display='none'">
+  <span class="tag">MUSIC & LOVE</span>
+ </div>
+ <div class="info">
+  <small>YOUR LIE IN APRIL</small>
+  <h3>宫园薰</h3>
+  <p>所属作品：《四月是你的谎言》</p>
+  <p>像阳光一样自由奔放，用音乐为别人的世界带来色彩。</p>
+  <span class="more">查看角色档案 →</span>
+ </div>
+</div>
+
+<div class="card" onclick="showDetail(5)">
+ <div class="cover">
+  <img src="images/kousei.jpg" alt="有马公生"
+   onerror="this.style.display='none'">
+  <span class="tag">MUSIC & LOVE</span>
+ </div>
+ <div class="info">
+  <small>YOUR LIE IN APRIL</small>
+  <h3>有马公生</h3>
+  <p>所属作品：《四月是你的谎言》</p>
+  <p>曾经失去音乐色彩的钢琴少年，在相遇中重新寻找自己的声音。</p>
+  <span class="more">查看角色档案 →</span>
+ </div>
+</div>
+
+</main>
+
+<div class="modal" id="modal" onclick="closeDetail(event)">
+ <div class="modal-box">
+  <button class="close" onclick="hideDetail()">×</button>
+  <h2 id="detailName"></h2>
+  <h4 id="detailAnime"></h4>
+  <p id="detailText"></p>
+ </div>
+</div>
+
+<footer>
+ GINKGO MEMORY · ANIME COLLECTION
+ <br>秋日恋语 · 收藏每一份心动
+ <br>© 2026 AUTUMN STORY
+</footer>
+
+<script>
+const characters=[
+ ["水野茜","《月色真美》","温柔、害羞而又认真。她与小太郎的相遇，让平凡的校园生活有了特别的意义。"],
+ ["安昙小太郎","《月色真美》","喜欢文学与写作，面对感情有些笨拙，却愿意认真对待每一次相遇。"],
+ ["堀京子","《堀与宫村》","开朗、可靠，也有着不愿轻易展现给别人的另一面。"],
+ ["宫村伊澄","《堀与宫村》","温柔而细腻，在与堀的相处中逐渐变得更加开朗。"],
+ ["宫园薰","《四月是你的谎言》","热爱小提琴，充满活力，用自己的音乐和勇气改变了公生。"],
+ ["有马公生","《四月是你的谎言》","拥有钢琴天赋，却曾失去演奏的勇气，最终重新面对音乐与人生。"]
+];
+
+function showDetail(i){
+ document.getElementById("detailName").textContent=characters[i][0];
+ document.getElementById("detailAnime").textContent=characters[i][1];
+ document.getElementById("detailText").textContent=characters[i][2];
+ document.getElementById("modal").classList.add("show");
+}
+function hideDetail(){
+ document.getElementById("modal").classList.remove("show");
+}
+function closeDetail(e){
+ if(e.target.id==="modal")hideDetail();
+}
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")hideDetail();
+});
+</script>
+</body>
+</html>
