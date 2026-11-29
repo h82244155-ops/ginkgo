@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>动漫音乐 · Ginkgo Music</title>
+<style>
+:root{--gold:#d69b32;--deep:#70451f;--cream:#fff8e9;--glass:rgba(255,255,255,.72)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Microsoft YaHei",sans-serif;color:var(--deep);background:linear-gradient(135deg,#fff5d9,#f4d49b,#e9ad58);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 15% 20%,#fff9 0 2px,transparent 3px),radial-gradient(circle at 80% 70%,#fff8 0 3px,transparent 4px);background-size:95px 110px}
+header{text-align:center;padding:34px 15px 18px}
+header h1{font-size:clamp(28px,6vw,42px);margin:0 0 8px;letter-spacing:4px}
+header p{margin:0;color:#8b6335}
+nav{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;padding:12px}
+nav a{color:#805522;text-decoration:none;font-weight:bold}
+nav a:hover{color:#c17a18}
+.wrap{width:min(920px,92%);margin:18px auto 45px}
+.player,.playlist{background:var(--glass);backdrop-filter:blur(12px);border:1px solid #fff9;border-radius:22px;box-shadow:0 12px 35px #89551e20;padding:24px;margin-bottom:20px}
+.now{display:flex;gap:20px;align-items:center}
+.cover{width:125px;height:125px;flex:none;border-radius:18px;background:linear-gradient(145deg,#e9b64e,#a96628);display:grid;place-items:center;color:#fff;font-size:48px;box-shadow:0 8px 18px #9a5c2733}
+.info{min-width:0}
+.info small{color:#a8793d}
+.info h2{margin:8px 0;font-size:23px;overflow-wrap:anywhere}
+.info p{margin:0;color:#987044}
+.controls{display:flex;align-items:center;justify-content:center;gap:15px;margin:22px 0}
+button{border:0;cursor:pointer;color:#fff;background:#bd812c;border-radius:50%;width:44px;height:44px;font-size:18px;box-shadow:0 4px 10px #8e5c3030}
+button:hover{background:#985d20;transform:translateY(-1px)}
+button.main{width:58px;height:58px;font-size:24px;background:#d49a37}
+.progressline{display:flex;align-items:center;gap:10px;font-size:12px;color:#946d40}
+input[type=range]{accent-color:#bd812c;cursor:pointer}
+#progress{width:100%;min-width:0}
+.volume{display:flex;align-items:center;gap:9px;margin-top:15px;color:#946d40;font-size:13px}
+#volume{width:115px}
+.playlist h3{margin:0 0 14px}
+.song{display:flex;align-items:center;gap:12px;padding:12px 10px;border-radius:12px;cursor:pointer;border-bottom:1px solid #d9b77d66}
+.song:last-child{border:0}
+.song:hover,.song.active{background:#f3dfb9}
+.song .num{width:25px;color:#b4864a}
+.song .songtext{flex:1;min-width:0}
+.song strong{display:block;font-size:14px}
+.song small{color:#a17b4d}
+.song .playmark{color:#b87926}
+footer{text-align:center;color:#916d43;font-size:12px;padding:10px 0 25px}
+@media(max-width:520px){.player,.playlist{padding:18px}.cover{width:92px;height:92px;font-size:36px}.now{gap:14px}.info h2{font-size:19px}}
+</style>
+</head>
+<body>
+<header>
+<h1>🍂 Ginkgo Anime Music</h1>
+<p>把喜欢的旋律，留在秋日时光里</p>
+</header>
+<nav>
+<a href="index.html">首页</a>
+<a href="character.html">角色图鉴</a>
+<a href="ginkgo.html">银杏物语</a>
+<a href="music.html">动漫音乐</a>
+</nav>
+<main class="wrap">
+<section class="player">
+<div class="now">
+<div class="cover">♪</div>
+<div class="info">
+<small>NOW PLAYING · 正在播放</small>
+<h2 id="title">光るなら</h2>
+<p id="artist">Goose house · 四月是你的谎言</p>
+</div>
+</div>
+<div class="controls">
+<button id="prev" aria-label="上一首">⏮</button>
+<button id="toggle" class="main" aria-label="播放">▶</button>
+<button id="next" aria-label="下一首">⏭</button>
+</div>
+<div class="progressline">
+<span id="current">0:00</span>
+<input id="progress" type="range" min="0" max="100" value="0">
+<span id="duration">0:00</span>
+</div>
