@@ -76,3 +76,90 @@ footer{text-align:center;color:#916d43;font-size:12px;padding:10px 0 25px}
 <input id="progress" type="range" min="0" max="100" value="0">
 <span id="duration">0:00</span>
 </div>
+<div class="volume">🔊 音量 <input id="volume" type="range" min="0" max="1" step="0.01" value="0.75"></div>
+<audio id="audio" preload="metadata"></audio>
+</section>
+<section class="playlist">
+<h3>🎧 歌曲列表</h3>
+<div id="songs"></div>
+</section>
+</main>
+<footer>© Ginkgo Anime · Enjoy the music</footer>
+<script>
+const tracks=[
+{title:"光るなら",artist:"Goose house",anime:"四月是你的谎言",src:"music/hikaru-nara.mp3"},
+{title:"キラメキ",artist:"wacci",anime:"四月是你的谎言",src:"music/kirameki.mp3"},
+{title:"前前前世",artist:"RADWIMPS",anime:"你的名字。",src:"music/zenzenzense.mp3"},
+{title:"スパークル",artist:"RADWIMPS",anime:"你的名字。",src:"music/sparkle.mp3"},
+{title:"イマココ",artist:"东山奈央",anime:"月色真美",src:"music/imakoko.mp3"},
+{title:"色香水",artist:"神山羊",anime:"堀与宫村",src:"music/iro-kousui.mp3"},
+{title:"メグメル",artist:"eufonius",anime:"CLANNAD",src:"music/megumeru.mp3"},
+{title:"だんご大家族",artist:"茶太",anime:"CLANNAD",src:"music/dango-daikazoku.mp3"},
+{title:"My Soul, Your Beats!",artist:"Lia",anime:"Angel Beats!",src:"music/my-soul-your-beats.mp3"},
+{title:"一番の宝物",artist:"Girls Dead Monster",anime:"Angel Beats!",src:"music/ichiban-no-takaramono.mp3"}
+];
+const audio=document.getElementById("audio");
+const title=document.getElementById("title");
+const artist=document.getElementById("artist");
+const toggle=document.getElementById("toggle");
+const progress=document.getElementById("progress");
+const current=document.getElementById("current");
+const duration=document.getElementById("duration");
+const songs=document.getElementById("songs");
+let index=0;
+function time(sec){
+ if(!Number.isFinite(sec))return "0:00";
+ return Math.floor(sec/60)+":"+String(Math.floor(sec%60)).padStart(2,"0");
+}
+function render(){
+ songs.innerHTML="";
+ tracks.forEach((t,i)=>{
+  const item=document.createElement("div");
+  item.className="song"+(i===index?" active":"");
+  item.innerHTML='<span class="num">'+String(i+1).padStart(2,"0")+'</span><span class="songtext"><strong></strong><small></small></span><span class="playmark">'+(i===index&& !audio.paused?"♫":"▶")+'</span>';
+  item.querySelector("strong").textContent=t.title;
+  item.querySelector("small").textContent=t.anime+" · "+t.artist;
+  item.addEventListener("click",()=>loadTrack(i,true));
+  songs.appendChild(item);
+ });
+}
+function loadTrack(i,autoplay){
+ index=(i+tracks.length)%tracks.length;
+ const t=tracks[index];
+ audio.src=t.src;
+ title.textContent=t.title;
+ artist.textContent=t.artist+" · "+t.anime;
+ progress.value=0;current.textContent="0:00";duration.textContent="0:00";
+ render();
+ if(autoplay)play();
+ else toggle.textContent="▶";
+}
+function play(){
+ audio.play().then(()=>{toggle.textContent="Ⅱ";render()}).catch(()=>{
+  toggle.textContent="▶";
+  alert("无法播放这首歌：请检查 music 文件夹中的 MP3 文件名和路径。");
+ });
+}
+function pause(){audio.pause();toggle.textContent="▶";render()}
+toggle.addEventListener("click",()=>audio.paused?play():pause());
+document.getElementById("prev").addEventListener("click",()=>loadTrack(index-1,true));
+document.getElementById("next").addEventListener("click",()=>loadTrack(index+1,true));
+audio.addEventListener("timeupdate",()=>{
+ if(audio.duration){
+  progress.value=audio.currentTime/audio.duration*100;
+  current.textContent=time(audio.currentTime);
+  duration.textContent=time(audio.duration);
+ }
+});
+progress.addEventListener("input",()=>{
+ if(audio.duration)audio.currentTime=progress.value/100*audio.duration;
+});
+document.getElementById("volume").addEventListener("input",e=>audio.volume=e.target.value);
+audio.addEventListener("ended",()=>loadTrack(index+1,true));
+audio.addEventListener("play",()=>{toggle.textContent="Ⅱ";render()});
+audio.addEventListener("pause",()=>{toggle.textContent="▶";render()});
+audio.volume=0.75;
+loadTrack(0,false);
+</script>
+</body>
+</html>
