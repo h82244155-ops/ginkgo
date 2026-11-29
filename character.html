@@ -128,3 +128,104 @@ footer{text-align:center;padding:20px;color:#987044;font-size:12px}
 }
 </style>
 </head>
+<body>
+<header>
+<h1>🍂 Anime Character</h1>
+<p>在秋日时光里，遇见喜欢的角色</p>
+</header>
+
+<nav>
+<a href="index.html">首页</a>
+<a href="character.html">角色图鉴</a>
+<a href="ginkgo.html">银杏物语</a>
+<a href="music.html">动漫音乐</a>
+</nav>
+
+<main class="container">
+<div class="intro">
+<h2>✨ 动漫角色图鉴</h2>
+<p>收藏那些让人难忘的相遇与故事</p>
+</div>
+
+<div class="grid">
+
+<div class="card" onclick="showCharacter(0)">
+<div class="art">
+<img src="images/akane.png" alt="水野茜">
+</div>
+<div class="card-info">
+<h3>水野茜</h3>
+<p>月色真美</p>
+<span class="tag">女主角</span>
+</div>
+</div>
+
+<div class="card" onclick="showCharacter(1)">
+<div class="art">
+<img src="images/kotaro.png" alt="安昙小太郎">
+</div>
+<div class="card-info">
+<h3>安昙小太郎</h3>
+<p>月色真美</p>
+<span class="tag">男主角</span>
+</div>
+</div>
+
+<div class="card" onclick="showCharacter(2)">
+<div class="art">
+<img src="images/hori.png" alt="堀京子">
+</div>
+<div class="card-info">
+<h3>堀京子</h3>
+<p>堀与宫村</p>
+<span class="tag">女主角</span>
+</div>
+</div>
+
+<div class="card" onclick="showCharacter(3)">
+<div class="art">
+<img src="images/miyamura.png" alt="宫村伊澄">
+</div>
+<div class="card-info">
+<h3>宫村伊澄</h3>
+<p>堀与宫村</p>
+<span class="tag">男主角</span>
+</div>
+</div>
+
+<div class="card" onclick="showCharacter(4)">
+<div class="art">
+<img src="images/kaori.png" alt="宫园薰">
+</div>
+<div class="card-info">
+<h3>宫园薰</h3>
+<p>四月是你的谎言</p>
+<span class="tag">女主角</span>
+</div>
+</div>
+
+<div class="card" onclick="showCharacter(5)">
+<div class="art">
+<img src="images/kousei.png" alt="有马公生">
+</div>
+<div class="card-info">
+<h3>有马公生</h3>
+<p>四月是你的谎言</p>
+<span class="tag">男主角</span>
+</div>
+</div>
+
+</div>
+</main>
+
+<div class="modal" id="modal" onclick="closeOutside(event)">
+<div class="modal-box">
+<button class="close" onclick="closeModal()">×</button>
+<img id="modal-img" src="" alt="角色立绘">
+<h2 id="modal-name"></h2>
+<div id="modal-anime" class="tag"></div>
+<p id="modal-desc"></p>
+</div>
+</div>
+
+<footer>© Ginkgo Anime · 记录喜欢的二次元角色 🍂</footer>
