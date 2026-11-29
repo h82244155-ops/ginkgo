@@ -229,3 +229,67 @@ footer{text-align:center;padding:20px;color:#987044;font-size:12px}
 </div>
 
 <footer>© Ginkgo Anime · 记录喜欢的二次元角色 🍂</footer>
+<script>
+const characters=[
+{
+ name:"水野茜",
+ anime:"月色真美",
+ img:"images/akane.png",
+ desc:"性格温柔又有些害羞的少女。喜欢田径运动，在成长与恋爱的过程中逐渐学会表达自己的心意。"
+},
+{
+ name:"安昙小太郎",
+ anime:"月色真美",
+ img:"images/kotaro.png",
+ desc:"喜欢文学和写作的少年。性格内敛，在与水野茜的相处中，慢慢体会到青春与爱情的意义。"
+},
+{
+ name:"堀京子",
+ anime:"堀与宫村",
+ img:"images/hori.png",
+ desc:"在学校里开朗优秀，在家中却展现出另一面。认真而温柔，也有着可爱的一面。"
+},
+{
+ name:"宫村伊澄",
+ anime:"堀与宫村",
+ img:"images/miyamura.png",
+ desc:"外表安静的少年。与堀京子相遇后，逐渐打开心扉，展现出真实的自己。"
+},
+{
+ name:"宫园薰",
+ anime:"四月是你的谎言",
+ img:"images/kaori.png",
+ desc:"充满活力的小提琴手。她自由奔放的演奏方式，为有马公生的世界带来了新的色彩。"
+},
+{
+ name:"有马公生",
+ anime:"四月是你的谎言",
+ img:"images/kousei.png",
+ desc:"曾经拥有出色钢琴天赋的少年。在宫园薰的影响下，重新面对音乐与自己的内心。"
+}
+];
+
+function showCharacter(index){
+ const c=characters[index];
+ if(!c)return;
+ document.getElementById("modal-img").src=c.img;
+ document.getElementById("modal-name").textContent=c.name;
+ document.getElementById("modal-anime").textContent=c.anime;
+ document.getElementById("modal-desc").textContent=c.desc;
+ document.getElementById("modal").classList.add("show");
+}
+
+function closeModal(){
+ document.getElementById("modal").classList.remove("show");
+}
+
+function closeOutside(event){
+ if(event.target.id==="modal")closeModal();
+}
+
+document.addEventListener("keydown",function(event){
+ if(event.key==="Escape")closeModal();
+});
+</script>
+</body>
+</html>
